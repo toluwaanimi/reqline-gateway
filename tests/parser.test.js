@@ -41,7 +41,7 @@ describe('parseReqline - Valid Scenarios', () => {
   test('should parse with optional keywords in different order (BODY then HEADERS)', () => {
     const reqline = `HTTP${KEYWORD_VALUE_SEPARATOR}POST${DELIMITER}URL${KEYWORD_VALUE_SEPARATOR}http://example.com/api/item/1${DELIMITER}BODY${KEYWORD_VALUE_SEPARATOR}{\"id\": 1, \"status\": \"updated\"}${DELIMITER}HEADERS${KEYWORD_VALUE_SEPARATOR}{\"X-Auth\": \"token\"}`;
     const result = parseReqline(reqline);
-    expect(result.method).toBe('POST'); // Method is POST, but the example has PUT. Reverting to original spec.
+    expect(result.method).toBe('POST'); 
     expect(result.url).toBe('http://example.com/api/item/1');
     expect(result.body).toEqual({ id: 1, status: 'updated' });
     expect(result.headers).toEqual({ 'X-Auth': 'token' });
@@ -89,7 +89,6 @@ describe('parseReqline - Invalid Scenarios (Error Messages)', () => {
     expect(() => parseReqline(reqline)).toThrow('Missing required URL keyword');
   });
 
-  // --- Keyword Case / Recognition ---
   test('should throw "Keywords must be uppercase" if a keyword is lowercase', () => {
     const reqline = `HTTP${KEYWORD_VALUE_SEPARATOR}GET${DELIMITER}url${KEYWORD_VALUE_SEPARATOR}https://dummyjson.com/quotes/3`;
     expect(() => parseReqline(reqline)).toThrow('Keywords must be uppercase');
@@ -154,7 +153,6 @@ describe('parseReqline - Invalid Scenarios (Error Messages)', () => {
     );
   });
 
-  // --- JSON Format Errors ---
   test('should throw "Invalid JSON format in HEADERS section" for malformed JSON', () => {
     const reqline = `HTTP${KEYWORD_VALUE_SEPARATOR}GET${DELIMITER}URL${KEYWORD_VALUE_SEPARATOR}https://dummyjson.com/quotes/3${DELIMITER}HEADERS${KEYWORD_VALUE_SEPARATOR}{\"Content-Type\": \"application/json\"`;
     expect(() => parseReqline(reqline)).toThrow(

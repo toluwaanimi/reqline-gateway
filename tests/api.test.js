@@ -76,7 +76,7 @@ describe('POST / (Reqline API Endpoint)', () => {
     );
 
     expect(logger.http).toHaveBeenCalledTimes(1);
-    expect(logger.debug).toHaveBeenCalledTimes(7); // Corrected expected count
+    expect(logger.debug).toHaveBeenCalledTimes(7);
     expect(logger.info).toHaveBeenCalledTimes(2);
     expect(logger.error).not.toHaveBeenCalled();
   });
