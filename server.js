@@ -11,10 +11,12 @@ const logger = require('./config/logger');
 app.use(express.json());
 
 app.use((req, res, next) => {
+  // Anonymize the IP address by removing the last octet
+  const anonymizedIp = req.ip.split('.').slice(0, 3).join('.') + '.0';
   logger.http(`Incoming Request: ${req.method} ${req.originalUrl}`, {
     method: req.method,
     url: req.originalUrl,
-    ip: req.ip,
+    ip: anonymizedIp,
   });
   next();
 });
